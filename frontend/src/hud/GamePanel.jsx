@@ -17,6 +17,11 @@ function load(key, fallback) {
   }
 }
 
+// ugyanaz a határ, mint a styles/mobile.css-ben
+function isNarrow() {
+  return window.matchMedia?.('(max-width: 760px), (max-height: 500px)').matches ?? false;
+}
+
 function save(key, value) {
   try {
     localStorage.setItem(key, value);
@@ -42,7 +47,8 @@ function DieTile({ value }) {
 // A fejlécre kattintva összecsukható. A saját döntés a képernyő közepén, a dobás lent, a kilépés fent van.
 // A pénz, a napló és az épületek a mozgás végéig az előző (settled) állapot szerint látszanak.
 export default function GamePanel({ game, settled, playerId, timeline, viewedId, onView, canRepay, onRepay, error }) {
-  const [collapsed, setCollapsed] = useState(() => load(COLLAPSED_KEY, '0') === '1');
+  // telefonon alapból összecsukva, hogy ne takarja a táblát
+  const [collapsed, setCollapsed] = useState(() => load(COLLAPSED_KEY, isNarrow() ? '1' : '0') === '1');
   const { action, phase } = timeline;
   const myTurn = game.turn_player_id === playerId;
   const turnPlayer = game.players.find((p) => p.id === game.turn_player_id);

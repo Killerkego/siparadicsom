@@ -6,10 +6,17 @@ import * as THREE from 'three';
 // fordul, amelyiken a bábu áll (`side`: 0 = alsó, 1 = bal, 2 = felső, 3 = jobb), és a
 // távolsága az ablakmérethez igazodik, hogy a teljes tábla mindig látszódjon.
 const TARGET = new THREE.Vector3(0, 0, -0.8);
-// 22°-os, lapos rálátás: a tábla fölött látszik a horizont, a hegyek és a naplementés ég
+// 22°-os, lapos rálátás: a tábla fölött látszik a horizont, a hegyek és a naplementés ég.
+// Álló (telefonos) képernyőn a szélesség miatt a tábla kicsi lenne, fölötte sok üres éggel: ott
+// meredekebben nézünk rá (legfeljebb 46°), így a tábla magasabb lesz, és jobban kitölti a képet.
 const PITCH = THREE.MathUtils.degToRad(22);
-const VIEW_DIR = new THREE.Vector3(0, Math.sin(PITCH), Math.cos(PITCH));
+const PORTRAIT_PITCH = THREE.MathUtils.degToRad(46);
 const UP = new THREE.Vector3(0, 1, 0);
+
+function pitchFor(aspect) {
+  const t = THREE.MathUtils.clamp((1 - aspect) / 0.5, 0, 1); // 1-es arányig 0, 0,5-nél (álló telefon) 1
+  return THREE.MathUtils.lerp(PITCH, PORTRAIT_PITCH, t);
+}
 const HALF = 6.7; // a fa keret fele
 const CORNERS = [];
 for (const x of [-HALF, HALF]) for (const z of [-HALF, HALF]) for (const y of [-0.5, 0.4]) CORNERS.push(new THREE.Vector3(x, y, z));
@@ -17,6 +24,7 @@ for (const x of [-HALF, HALF]) for (const z of [-HALF, HALF]) for (const y of [-
 const MAX_W = 1.9; // NDC-ben (a teljes szélesség 2)
 const MAX_H = 1.4; // a fennmaradó rész a háttéré (szálloda, felvonó, hegyek, ég)
 const BOTTOM = -0.97;
+const PORTRAIT_BOTTOM = -0.84;
 const TURN_SPEED = 3; // nagyobb = gyorsabb fordulás
 
 const tmp = new THREE.Vector3();
@@ -41,9 +49,11 @@ function boundsAt(camera, dist) {
 }
 
 function fit(camera, size, yaw) {
-  dir.copy(VIEW_DIR).applyAxisAngle(UP, yaw);
+  const aspect = size.width / size.height;
+  const pitch = pitchFor(aspect);
+  dir.set(0, Math.sin(pitch), Math.cos(pitch)).applyAxisAngle(UP, yaw);
   target.copy(TARGET).applyAxisAngle(UP, yaw);
-  camera.aspect = size.width / size.height;
+  camera.aspect = aspect;
   camera.clearViewOffset();
   camera.updateProjectionMatrix();
 
@@ -58,7 +68,9 @@ function fit(camera, size, yaw) {
   const b = boundsAt(camera, hi);
 
   // a tábla alja a képernyő aljához kerül, fölötte marad hely a tájnak
-  const offsetY = ((BOTTOM - b.minY) * size.height) / 2;
+  // álló képernyőn kicsit feljebb, hogy a dobás gomb ne takarja a tábla elejét
+  const bottom = aspect < 1 ? PORTRAIT_BOTTOM : BOTTOM;
+  const offsetY = ((bottom - b.minY) * size.height) / 2;
   camera.setViewOffset(size.width, size.height, 0, offsetY, size.width, size.height);
   camera.updateProjectionMatrix();
 }
