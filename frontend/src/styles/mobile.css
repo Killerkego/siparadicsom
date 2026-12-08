@@ -330,19 +330,127 @@
 /* ===== álló telefon: minden felület egymás alatt, a tábla fölött ===== */
 @media (max-width: 760px) {
   :root {
-    --m-menu-h: 40px;
+    --m-menu-h: 46px;
     --m-cards-top: calc(var(--m-gap) * 2 + var(--m-menu-h));
-    --m-cards-h: 80px;
+    --m-cards-h: 94px;
     --m-panel-top: calc(var(--m-cards-top) + var(--m-cards-h) + var(--m-gap));
   }
 
+  /* álló telefonon van hely nagyobb betűknek és gomboknak */
   .game-menu {
     right: var(--m-gap);
     left: var(--m-gap);
     justify-content: flex-end;
     height: var(--m-menu-h);
     box-sizing: border-box;
+    padding-left: 14px;
+    font-size: 14px;
     transform: none;
+  }
+
+  .game-menu button {
+    padding: 7px 14px;
+  }
+
+  .game-menu button.sound-toggle,
+  .game-menu button.icon-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sound-toggle svg,
+  .book-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .player-card {
+    padding: 10px 9px 11px;
+  }
+
+  .portrait {
+    width: 30px;
+    height: 30px;
+  }
+
+  .portrait span {
+    font-size: 18px;
+  }
+
+  .player-card .who b {
+    font-size: 18px;
+  }
+
+  .player-card .stats {
+    margin: 6px 0 5px;
+    font-size: 13.5px;
+  }
+
+  .build-row b {
+    font-size: 12px;
+  }
+
+  .build-pips .pip {
+    height: 5px;
+  }
+
+  .game-panel {
+    font-size: 14px;
+  }
+
+  .panel-turn {
+    padding: 10px 12px 10px 15px;
+  }
+
+  .turn-text b {
+    font-size: 22px;
+  }
+
+  .turn-text em {
+    font-size: 16px;
+  }
+
+  .last-roll small {
+    max-width: 90px;
+    font-size: 12px;
+  }
+
+  .die-tile {
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+  }
+
+  .die-tile i {
+    width: 4.5px;
+    height: 4.5px;
+  }
+
+  .last-event {
+    padding: 8px 11px;
+    font-size: 14px;
+  }
+
+  .last-event small {
+    font-size: 10.5px;
+  }
+
+  .build-list ul {
+    font-size: 14px;
+  }
+
+  .build-info small {
+    font-size: 12px;
+  }
+
+  .roll-button {
+    min-width: 200px;
+    padding: 10px 28px 11px;
+    font-size: 26px;
+  }
+
+  .roll-wait {
+    font-size: 21px;
   }
 
   .game-menu-code {
