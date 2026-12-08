@@ -36,7 +36,8 @@ jobs:
     # csak a közös repóban, sikeres, main ágra történt push utáni fordítás után (pull requestnél nem), vagy kézi indításkor
     if: ${{ github.repository == 'Killerkego/siparadicsom' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # a szerverben kevés a memória (~500 MB), ezért a letöltés és a csere lassú lehet; 10 perc nem mindig elég
+    timeout-minutes: 20
     env:
       APP_DIR: siparadicsom
     steps:
